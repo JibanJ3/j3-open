@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Open When ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#1e1e2f,#ff758c);
+}
+
+/* HEARTS */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(0);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+/* CAROUSEL */
+.carousel,.carousel-inner,.carousel-item{
+height:100vh;
+}
+
+/* MAIN PAGE */
+.mainPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.containerBox{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:30px;
+box-shadow:0 8px 32px rgba(0,0,0,0.25);
+text-align:center;
+color:white;
+}
+
+h1{font-size:30px;margin-bottom:10px;}
+.subtitle{font-size:14px;opacity:0.8;margin-bottom:25px;}
+
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.cardBox{
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+padding:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cardBox:hover{
+transform:translateY(-5px) scale(1.03);
+background:rgba(255,255,255,0.25);
+}
+
+.navBtn{
+padding:12px 22px;
+border:none;
+border-radius:18px;
+background:rgba(255,255,255,0.2);
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* POPUP */
+.messagePopup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:90%;
+max-width:420px;
+background:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+transition:0.4s;
+z-index:1000;
+}
+
+.messagePopup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.messagePopup h2{
+color:#ff4f81;
+}
+
+/* typing animation */
+.typing {
+display:inline-block;
+white-space:pre-line;
+border-right:2px solid #ff4f81;
+animation:typing 2s steps(40,end), blink .7s infinite;
+}
+
+@keyframes typing {
+from {width:0}
+to {width:100%}
+}
+
+@keyframes blink {
+50% {border-color:transparent}
+}
+
+.message{
+background:#fff0f5;
+padding:18px;
+border-radius:18px;
+line-height:1.6;
+min-height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* QUIZ */
+.quizPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.quizBox{
+width:100%;
+max-width:500px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+color:white;
+text-align:center;
+}
+
+.progress{
+height:10px;
+background:rgba(255,255,255,0.2);
+border-radius:20px;
+margin:15px 0;
+overflow:hidden;
+}
+
+.progress-bar{
+background:#ff4f81;
+}
+
+.answerBtn{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:14px;
+background:rgba(255,255,255,0.15);
+color:white;
+cursor:pointer;
+transition:0.2s;
+}
+
+.answerBtn:hover{
+transform:scale(1.02);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="mainCarousel" class="carousel slide">
+
+<div class="carousel-inner">
+
+<!-- HOME -->
+<div class="carousel-item active">
+
+<div class="mainPage">
+<div class="containerBox">
+
+<h1>Open When... ❤️</h1>
+<p class="subtitle">A little place made only for you</p>
+
+<div class="cards">
+
+<div class="cardBox" onclick="openMessage('sad')">🌧️<p>Sad</p></div>
+<div class="cardBox" onclick="openMessage('angry')">😡<p>Angry</p></div>
+<div class="cardBox" onclick="openMessage('miss')">💌<p>Missing</p></div>
+<div class="cardBox" onclick="openMessage('happy')">✨<p>Happy</p></div>
+
+</div>
+
+<button class="navBtn"
+data-bs-target="#mainCarousel"
+data-bs-slide="next">
+Start Quiz ❤️
+</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- QUIZ -->
+<div class="carousel-item">
+
+<div class="quizPage">
+
+<div class="quizBox">
+
+<h2>How Well Do You Know Me? ❤️</h2>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+</div>
+
+<h3 id="questionText"></h3>
+<div id="answers"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="messagePopup" id="popup">
+
+<h2 id="popupTitle"></h2>
+
+<div class="message" id="popupMessage"></div>
+
+<button class="navBtn" onclick="closePopup()">❌ Close</button>
+
+</div>
+
+<script>
+
+/* HEARTS */
+setInterval(()=>{
+const h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},300);
+
+/* ✅ FIXED MESSAGES (ALL WORK NOW) */
+const messages = {
+sad: {
+title: "Sad 🌧️",
+text: `Hey love ❤️
+I know you're feeling low right now, and I wish I could take your sadness away.
+
+You are stronger than you think.
+This moment will pass.
+
+I'm always with you ❤️`
+},
+
+angry: {
+title: "Angry 😡",
+text: `Hey love ❤️
+I can feel you're upset, and I’m really sorry.
+
+I don’t want fights between us.
+I just want peace with you.
+
+Take your time... I’m here ❤️`
+},
+
+miss: {
+title: "Missing 💌",
+text: `Hey love ❤️
+I miss you too… more than you know.
+
+Everything feels incomplete without you.
+
+You're always on my mind ❤️`
+},
+
+happy: {
+title: "Happy ✨",
+text: `Seeing you happy makes my world better ❤️
+
+Keep smiling always.
+
+Your happiness is my happiness ❤️`
+}
+};
+
+/* OPEN POPUP */
+function openMessage(type){
+document.getElementById("popup").classList.add("active");
+document.getElementById("popupTitle").innerText = messages[type].title;
+
+let box = document.getElementById("popupMessage");
+box.innerHTML = "";
+
+let span = document.createElement("span");
+span.classList.add("typing");
+span.innerText = messages[type].text;
+
+box.appendChild(span);
+}
+
+/* CLOSE POPUP */
+function closePopup(){
+document.getElementById("popup").classList.remove("active");
+document.getElementById("popupMessage").innerHTML = "";
+
+let carousel = new bootstrap.Carousel(document.getElementById('mainCarousel'));
+carousel.to(0);
+}
+
+/* QUIZ */
+const quizData = [
+{ q:"What is my favorite color?", o:["Blue 💙","Black 🖤","Red ❤️","Green 💚"], a:"Black 🖤" },
+{ q:"What is my favorite food?", o:["Pizza 🍕","Biryani 🍛","Burger 🍔","Pasta 🍝"], a:"Biryani 🍛" },
+{ q:"Why do I care about you so much?", o:["Habit","Love","Emotion","You🙂"], a:"You🙂 " },
+{ q:"Why do I love you?", o:["Habit","Love","Destiny","Choice"], a:"Destiny" }
+];
+
+let current=0;
+let score=0;
+
+const qText=document.getElementById("questionText");
+const ansBox=document.getElementById("answers");
+const progress=document.getElementById("progressBar");
+
+function loadQuiz(){
+
+if(current>=quizData.length){
+qText.innerText="Quiz Completed ❤️";
+
+ansBox.innerHTML=`
+<div style="color:white;font-size:18px;">
+<p>Score: ${score}/${quizData.length}</p>
+<p>Thanks for playing ❤️</p>
+</div>`;
+
+progress.style.width="100%";
+return;
+}
+
+let q=quizData[current];
+
+qText.innerText=q.q;
+ansBox.innerHTML="";
+
+q.o.forEach(opt=>{
+let btn=document.createElement("button");
+btn.classList.add("answerBtn");
+btn.innerText=opt;
+
+btn.onclick=()=>{
+if(opt===q.a) score++;
+current++;
+loadQuiz();
+};
+
+ansBox.appendChild(btn);
+});
+
+progress.style.width=(current/quizData.length)*100+"%";
+}
+
+loadQuiz();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html> 
+this is the whole code make it more attractive and refine this.
